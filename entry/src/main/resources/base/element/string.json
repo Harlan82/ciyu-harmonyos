@@ -1,0 +1,9 @@
+{
+  "string": [
+    { "name": "module_desc", "value": "词屿 · 艾宾浩斯背词与 408 真题" },
+    { "name": "EntryAbility_desc", "value": "词屿主界面" },
+    { "name": "EntryAbility_label", "value": "词屿" },
+    { "name": "permission_gesture_reason", "value": "用于感知左右手握持，自动把主要操作挪到顺手的一侧" },
+    { "name": "permission_vibrate_reason", "value": "作答正确或错误时给出短促的触感反馈" }
+  ]
+}

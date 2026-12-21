@@ -1,0 +1,27 @@
+# 构建产物与本地环境（绝不入库）
+/node_modules
+/oh_modules
+/oh-package-lock.json5.bak
+/local.properties
+/.idea
+/.hvigor
+/.preview
+/.appanalyzer
+**/build/
+**/.preview/
+.cxx
+build_out/
+verify_shots/
+*.hap
+*.app
+
+# 签名材料：证书 / 密钥库 / 授权文件，一律禁止提交
+*.p12
+*.cer
+*.csr
+*.p7b
+*.jks
+*.keystore
+*.pem
+*.key
+.signing/
