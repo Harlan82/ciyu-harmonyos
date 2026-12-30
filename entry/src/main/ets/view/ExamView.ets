@@ -316,11 +316,15 @@ export struct ExamView {
         this.importBusy = false;
         return;
       }
-      const stat = fs.statSync(uris[0]);
-      const file = fs.openSync(uris[0], fs.OpenMode.READ_ONLY);
-      const buffer = new ArrayBuffer(stat.size);
-      const read = fs.readSync(file.fd, buffer);
-      fs.closeSync(file);
+      const stat: fs.Stat = await fs.stat(uris[0]);
+      const buffer: ArrayBuffer = new ArrayBuffer(stat.size);
+      const file: fs.File = await fs.open(uris[0], fs.OpenMode.READ_ONLY);
+      let read: number;
+      try {
+        read = await fs.read(file.fd, buffer);
+      } finally {
+        await fs.close(file);
+      }
       const text = util.TextDecoder.create('utf-8').decodeToString(new Uint8Array(buffer, 0, read));
       const parsed = ExamBank.parseImport(text);
       if (!parsed.ok) {
