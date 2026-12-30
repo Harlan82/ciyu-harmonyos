@@ -48,9 +48,12 @@ export class Backup {
       if (uris.length === 0) {
         return '已取消导出';
       }
-      const file = fs.openSync(uris[0], fs.OpenMode.READ_WRITE | fs.OpenMode.CREATE | fs.OpenMode.TRUNC);
-      fs.writeSync(file.fd, text);
-      fs.closeSync(file);
+      const file: fs.File = await fs.open(uris[0], fs.OpenMode.READ_WRITE | fs.OpenMode.CREATE | fs.OpenMode.TRUNC);
+      try {
+        await fs.write(file.fd, text);
+      } finally {
+        await fs.close(file);
+      }
       return `已导出 ${progressList.length} 条进度 · ${recordList.length} 条刷题记录`;
     } catch (error) {
       const err = error as BusinessError;
